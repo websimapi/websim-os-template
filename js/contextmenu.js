@@ -1,3 +1,17 @@
+import { openNotepadWindow } from './notepad.js';
+
+function generateNewDocName() {
+  const baseName = "New Document.txt";
+  if (!localStorage.getItem("file:" + baseName)) {
+    return baseName;
+  }
+  let i = 1;
+  while (localStorage.getItem("file:" + `New Document (${i}).txt`)) {
+    i++;
+  }
+  return `New Document (${i}).txt`;
+}
+
 export function initContextMenu() {
   // Create a custom context menu element and append it to the body
   const contextMenu = document.createElement('div');
@@ -46,8 +60,10 @@ export function initContextMenu() {
         { 
           label: 'Create Document', 
           submenu: [
-            { label: 'Empty File', action: () => alert('Empty File clicked') }
-            // Additional sub options can be added here
+            { label: 'Empty File', action: () => {
+                const newFileName = generateNewDocName();
+                openNotepadWindow(newFileName);
+              } }
           ]
         },
         { label: 'Desktop Settings', action: () => alert('Desktop Settings clicked') }

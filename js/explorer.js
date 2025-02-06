@@ -1,4 +1,5 @@
-// File Explorer Implementation with a true file explorer UI that features a left sidebar navigation.
+import { openNotepadWindow } from './notepad.js';
+
 let currentZIndex = 10;
 function getNextZIndex() {
   currentZIndex++;
@@ -199,7 +200,11 @@ export function openExplorerWindow(appType) {
           });
         } else {
           itemElem.addEventListener('dblclick', () => {
-            alert('Opening file: ' + item.name);
+            if (item.name.toLowerCase().endsWith('.txt')) {
+              openNotepadWindow(item.name);
+            } else {
+              alert('Opening file: ' + item.name);
+            }
           });
         }
         contentElem.appendChild(itemElem);
