@@ -1,10 +1,14 @@
+/* Updated File Explorer Styles for a more functional UI */
 .explorer-window {
   position: absolute;
-  width: 400px;
-  background: #f0f0f0;
+  width: 600px;
+  height: 400px;
+  background: #fff;
   border: 1px solid #888;
-  box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
   font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
@@ -12,28 +16,88 @@
   background: #0078d7;
   color: #fff;
   padding: 5px 10px;
-  cursor: move;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  cursor: move;
 }
 
 .explorer-title {
   font-weight: bold;
+  font-size: 1rem;
 }
 
-.window-close {
-  background: transparent;
+.explorer-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.explorer-controls button {
+  background: rgba(255, 255, 255, 0.2);
   border: none;
   color: #fff;
-  font-weight: bold;
+  padding: 2px 6px;
   cursor: pointer;
+  border-radius: 2px;
+}
+
+.explorer-controls button:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.explorer-breadcrumb {
+  background: #eaeaea;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow-x: auto;
+  border-bottom: 1px solid #ccc;
+}
+
+.explorer-breadcrumb .breadcrumb-item {
+  color: #0078d7;
 }
 
 .explorer-content {
+  flex: 1;
   padding: 10px;
-  background: #fff;
-  color: #000;
-  height: 300px;
-  overflow: auto;
+  background: #f7f7f7;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-y: auto;
+}
+
+.explorer-item {
+  width: 100px;
+  margin: 10px;
+  text-align: center;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.explorer-item:hover {
+  background: #ddd;
+}
+
+.explorer-item .explorer-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 5px;
+}
+
+.item-label {
+  font-size: 0.85rem;
+  color: #333;
+  display: block;
+  word-wrap: break-word;
+}
+
+.empty-folder {
+  font-size: 1rem;
+  color: #666;
+  text-align: center;
+  width: 100%;
+  margin-top: 20px;
 }
