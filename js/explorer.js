@@ -61,12 +61,20 @@ export function openExplorerWindow(appType) {
     }
   };
 
-  // Determine the initial folder based on the icon/appType clicked.
-  const initialFolder = fileSystem[appType] || {
-    name: appType,
-    type: 'directory',
-    contents: {}
+  // Sidebar menu: only include All Programs, Documents, and Recycle Bin
+  const sidebarMenu = {
+    allprograms: fileSystem.allprograms,
+    documents: fileSystem.documents,
+    recyclebin: fileSystem.recyclebin
   };
+
+  // Determine initial folder: if appType is in the sidebar, use it; otherwise default to Documents
+  let initialFolder;
+  if (sidebarMenu[appType]) {
+    initialFolder = sidebarMenu[appType];
+  } else {
+    initialFolder = fileSystem.documents;
+  }
 
   // Create the explorer window element.
   const explorerWindow = document.createElement('div');
@@ -84,7 +92,7 @@ export function openExplorerWindow(appType) {
     </div>
     <div class="explorer-body">
       <div class="explorer-sidebar">
-        <!-- Sidebar tree will be injected here -->
+        <!-- Sidebar menu will be injected here -->
       </div>
       <div class="explorer-main">
         <div class="explorer-breadcrumb"></div>
@@ -125,35 +133,21 @@ export function openExplorerWindow(appType) {
   let currentFolder = initialFolder;
   let currentPath = [initialFolder];
 
-  // Recursive function to build a sidebar tree of directories.
-  function buildSidebarTreeWithPath(items, parentPath = []) {
-    const ul = document.createElement('ul');
-    Object.values(items).forEach(item => {
-      if (item.type === 'directory') {
-        const li = document.createElement('li');
-        li.textContent = item.name;
-        const newPath = [...parentPath, item];
-        li.addEventListener('click', (e) => {
-          e.stopPropagation();
-          currentFolder = item;
-          currentPath = newPath;
-          renderCurrentFolder();
-        });
-        if (item.contents && Object.keys(item.contents).length > 0) {
-          const nestedTree = buildSidebarTreeWithPath(item.contents, newPath);
-          if (nestedTree.childNodes.length > 0) {
-            li.appendChild(nestedTree);
-          }
-        }
-        ul.appendChild(li);
-      }
-    });
-    return ul;
-  }
-
-  // Inject the sidebar tree using the whole fileSystem.
+  // Build the static sidebar menu.
   const sidebarElem = explorerWindow.querySelector('.explorer-sidebar');
-  sidebarElem.appendChild(buildSidebarTreeWithPath(fileSystem));
+  const ulSidebar = document.createElement('ul');
+  Object.values(sidebarMenu).forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item.name;
+    li.style.color = '#000'; // explicitly black text for readability
+    li.addEventListener('click', () => {
+      currentFolder = item;
+      currentPath = [item]; // reset breadcrumb when selecting from sidebar
+      renderCurrentFolder();
+    });
+    ulSidebar.appendChild(li);
+  });
+  sidebarElem.appendChild(ulSidebar);
 
   // References for breadcrumb and main content area.
   const breadcrumbElem = explorerWindow.querySelector('.explorer-breadcrumb');

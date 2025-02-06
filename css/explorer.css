@@ -65,6 +65,7 @@
 .explorer-sidebar li {
   padding: 5px;
   cursor: pointer;
+  color: #000; 
 }
 
 .explorer-sidebar li:hover {
