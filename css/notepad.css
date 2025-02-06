@@ -33,9 +33,30 @@
   cursor: pointer;
 }
 
+.notepad-menubar {
+  background: #e0e0e0;
+  padding: 5px 10px;
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #ccc;
+}
+.notepad-menubar button {
+  background: none;
+  border: none;
+  color: #000;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 3px 8px;
+}
+.notepad-menubar button:hover {
+  background: #ccc;
+}
+
 .notepad-body {
   flex: 1;
   padding: 10px;
+  overflow: hidden;
+  display: flex;
 }
 
 .notepad-textarea {
@@ -45,23 +66,4 @@
   border: 1px solid #ccc;
   font-family: monospace;
   font-size: 1rem;
-}
-
-.notepad-footer {
-  padding: 5px 10px;
-  text-align: right;
-  background: #f1f1f1;
-}
-
-.notepad-footer button {
-  padding: 5px 10px;
-  border: none;
-  background: #0078d7;
-  color: #fff;
-  cursor: pointer;
-  border-radius: 3px;
-}
-
-.notepad-footer button:hover {
-  background: #005fa3;
 }

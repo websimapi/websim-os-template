@@ -7,6 +7,7 @@ export function openNotepadWindow(fileName) {
   // Simple z-index bump using timestamp
   notepadWindow.style.zIndex = Date.now();
 
+  // Updated Notepad markup with a top menu bar including Save and Exit
   notepadWindow.innerHTML = `
     <div class="notepad-header">
       <span class="notepad-title">Notepad - ${fileName}</span>
@@ -14,11 +15,12 @@ export function openNotepadWindow(fileName) {
         <button class="notepad-close" title="Close">X</button>
       </div>
     </div>
+    <div class="notepad-menubar">
+      <button class="notepad-menu-save">Save</button>
+      <button class="notepad-menu-exit">Exit</button>
+    </div>
     <div class="notepad-body">
       <textarea class="notepad-textarea"></textarea>
-    </div>
-    <div class="notepad-footer">
-      <button class="notepad-save">Save</button>
     </div>
   `;
   document.body.appendChild(notepadWindow);
@@ -28,20 +30,26 @@ export function openNotepadWindow(fileName) {
   const textarea = notepadWindow.querySelector('.notepad-textarea');
   textarea.value = savedContent ? savedContent : '';
 
-  // Save functionality
-  const saveButton = notepadWindow.querySelector('.notepad-save');
-  saveButton.addEventListener('click', () => {
+  // Save functionality using the top menu Save button
+  const saveMenuButton = notepadWindow.querySelector('.notepad-menu-save');
+  saveMenuButton.addEventListener('click', () => {
     localStorage.setItem(storageKey, textarea.value);
     alert('File saved!');
   });
 
-  // Close functionality
+  // Exit functionality using the top menu Exit button
+  const exitMenuButton = notepadWindow.querySelector('.notepad-menu-exit');
+  exitMenuButton.addEventListener('click', () => {
+    notepadWindow.remove();
+  });
+
+  // Also hook up the close button in the header for quick closing
   const closeButton = notepadWindow.querySelector('.notepad-close');
   closeButton.addEventListener('click', () => {
     notepadWindow.remove();
   });
 
-  // Make the notepad window draggable
+  // Make the notepad window draggable using the header
   const header = notepadWindow.querySelector('.notepad-header');
   let offsetX = 0, offsetY = 0, isDragging = false;
   header.addEventListener('mousedown', (e) => {
