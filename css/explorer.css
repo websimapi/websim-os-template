@@ -1,0 +1,39 @@
+.explorer-window {
+  position: absolute;
+  width: 400px;
+  background: #f0f0f0;
+  border: 1px solid #888;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.explorer-header {
+  background: #0078d7;
+  color: #fff;
+  padding: 5px 10px;
+  cursor: move;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.explorer-title {
+  font-weight: bold;
+}
+
+.window-close {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.explorer-content {
+  padding: 10px;
+  background: #fff;
+  color: #000;
+  height: 300px;
+  overflow: auto;
+}
