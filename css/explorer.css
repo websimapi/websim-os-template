@@ -1,21 +1,20 @@
-/* Updated File Explorer Styles for a more functional UI */
+/* Updated File Explorer Styles with a left sidebar navigation for a true file explorer look */
 .explorer-window {
   position: absolute;
-  width: 600px;
-  height: 400px;
+  width: 800px;
+  height: 500px;
   background: #fff;
   border: 1px solid #888;
-  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
   font-family: Arial, sans-serif;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .explorer-header {
   background: #0078d7;
   color: #fff;
-  padding: 5px 10px;
+  padding: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -24,7 +23,7 @@
 
 .explorer-title {
   font-weight: bold;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .explorer-controls {
@@ -33,25 +32,57 @@
 }
 
 .explorer-controls button {
-  background: rgba(255, 255, 255, 0.2);
+  background: none;
   border: none;
   color: #fff;
-  padding: 2px 6px;
+  font-size: 1rem;
   cursor: pointer;
-  border-radius: 2px;
 }
 
 .explorer-controls button:hover {
   background: rgba(255, 255, 255, 0.4);
 }
 
+.explorer-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.explorer-sidebar {
+  width: 200px;
+  background: #f1f1f1;
+  padding: 10px;
+  overflow-y: auto;
+  border-right: 1px solid #ccc;
+}
+
+.explorer-sidebar ul {
+  list-style: none;
+  padding-left: 10px;
+}
+
+.explorer-sidebar li {
+  padding: 5px;
+  cursor: pointer;
+}
+
+.explorer-sidebar li:hover {
+  background: #ddd;
+}
+
+.explorer-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
 .explorer-breadcrumb {
   background: #eaeaea;
-  padding: 4px 10px;
-  font-size: 0.9rem;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
   white-space: nowrap;
   overflow-x: auto;
-  border-bottom: 1px solid #ccc;
 }
 
 .explorer-breadcrumb .breadcrumb-item {
@@ -61,10 +92,11 @@
 .explorer-content {
   flex: 1;
   padding: 10px;
-  background: #f7f7f7;
+  background: #fff;
+  overflow-y: auto;
   display: flex;
   flex-wrap: wrap;
-  overflow-y: auto;
+  align-content: flex-start;
 }
 
 .explorer-item {

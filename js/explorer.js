@@ -1,75 +1,72 @@
-// File Explorer Implementation with a simulated file system structure.
-// Directories: My Computer, All Programs, Documents, Recycle Bin.
+// File Explorer Implementation with a true file explorer UI that features a left sidebar navigation.
 let currentZIndex = 10;
 function getNextZIndex() {
   currentZIndex++;
   return currentZIndex;
 }
 
-const fileSystem = {
-  mycomputer: {
-    name: 'My Computer',
-    type: 'directory',
-    contents: {
-      'Local Disk (C:)': {
-        name: 'Local Disk (C:)',
-        type: 'directory',
-        contents: {
-          'Program Files': { name: 'Program Files', type: 'directory', contents: {} },
-          'Users': { name: 'Users', type: 'directory', contents: {} },
-          'Windows': { name: 'Windows', type: 'directory', contents: {} }
+export function openExplorerWindow(appType) {
+  // True file system structure
+  const fileSystem = {
+    mycomputer: {
+      name: 'My Computer',
+      type: 'directory',
+      contents: {
+        'Local Disk (C:)': {
+          name: 'Local Disk (C:)',
+          type: 'directory',
+          contents: {
+            'Program Files': { name: 'Program Files', type: 'directory', contents: {} },
+            'Users': { name: 'Users', type: 'directory', contents: {} },
+            'Windows': { name: 'Windows', type: 'directory', contents: {} }
+          }
+        },
+        'Local Disk (D:)': {
+          name: 'Local Disk (D:)',
+          type: 'directory',
+          contents: {
+            'Software': { name: 'Software', type: 'directory', contents: {} },
+            'Games': { name: 'Games', type: 'directory', contents: {} }
+          }
+        },
+        'Network Drives': {
+          name: 'Network Drives',
+          type: 'directory',
+          contents: {}
         }
-      },
-      'Local Disk (D:)': {
-        name: 'Local Disk (D:)',
-        type: 'directory',
-        contents: {
-          'Software': { name: 'Software', type: 'directory', contents: {} },
-          'Games': { name: 'Games', type: 'directory', contents: {} }
-        }
-      },
-      'Network Drives': {
-        name: 'Network Drives',
-        type: 'directory',
-        contents: {}
       }
+    },
+    allprograms: {
+      name: 'All Programs',
+      type: 'directory',
+      contents: {
+        'Program 1': { name: 'Program 1', type: 'file' },
+        'Program 2': { name: 'Program 2', type: 'file' },
+        'Program 3': { name: 'Program 3', type: 'file' }
+      }
+    },
+    documents: {
+      name: 'Documents',
+      type: 'directory',
+      contents: {
+        'Document1.txt': { name: 'Document1.txt', type: 'file' },
+        'Document2.txt': { name: 'Document2.txt', type: 'file' },
+        'Document3.txt': { name: 'Document3.txt', type: 'file' }
+      }
+    },
+    recyclebin: {
+      name: 'Recycle Bin',
+      type: 'directory',
+      contents: {}
     }
-  },
-  allprograms: {
-    name: 'All Programs',
-    type: 'directory',
-    contents: {
-      'Program 1': { name: 'Program 1', type: 'file' },
-      'Program 2': { name: 'Program 2', type: 'file' },
-      'Program 3': { name: 'Program 3', type: 'file' }
-    }
-  },
-  documents: {
-    name: 'Documents',
-    type: 'directory',
-    contents: {
-      'Document1.txt': { name: 'Document1.txt', type: 'file' },
-      'Document2.txt': { name: 'Document2.txt', type: 'file' },
-      'Document3.txt': { name: 'Document3.txt', type: 'file' }
-    }
-  },
-  recyclebin: {
-    name: 'Recycle Bin',
+  };
+
+  // Determine the initial folder based on the icon/appType clicked.
+  const initialFolder = fileSystem[appType] || {
+    name: appType,
     type: 'directory',
     contents: {}
-  }
-};
-
-export function openExplorerWindow(appType) {
-  // Determine the root folder based on the appType.
-  let rootFolder = fileSystem[appType];
-  if (!rootFolder) {
-    rootFolder = {
-      name: 'File Explorer',
-      type: 'directory',
-      contents: { 'No Content': { name: 'No Content', type: 'file' } }
-    };
-  }
+  };
 
   // Create the explorer window element.
   const explorerWindow = document.createElement('div');
@@ -78,21 +75,26 @@ export function openExplorerWindow(appType) {
   explorerWindow.style.top = Math.random() * 100 + 50 + 'px';
   explorerWindow.style.zIndex = getNextZIndex();
 
-  // Build the initial HTML structure: header, breadcrumb, and main content area.
   explorerWindow.innerHTML = `
     <div class="explorer-header">
-      <span class="explorer-title">${rootFolder.name}</span>
+      <span class="explorer-title">File Explorer</span>
       <div class="explorer-controls">
-        <button class="up-button" title="Up">↑</button>
         <button class="window-close" title="Close">X</button>
       </div>
     </div>
-    <div class="explorer-breadcrumb"></div>
-    <div class="explorer-content"></div>
+    <div class="explorer-body">
+      <div class="explorer-sidebar">
+        <!-- Sidebar tree will be injected here -->
+      </div>
+      <div class="explorer-main">
+        <div class="explorer-breadcrumb"></div>
+        <div class="explorer-content"></div>
+      </div>
+    </div>
   `;
   document.body.appendChild(explorerWindow);
 
-  // Implement drag functionality for the explorer window.
+  // Implement dragging for the explorer window.
   const header = explorerWindow.querySelector('.explorer-header');
   let offsetX = 0, offsetY = 0, isDragging = false;
   header.addEventListener('mousedown', (e) => {
@@ -113,53 +115,72 @@ export function openExplorerWindow(appType) {
     explorerWindow.style.top = (e.clientY - offsetY) + 'px';
   }
 
-  // Explorer window state: a navigation path array holding folder objects.
-  let currentPath = [{ key: appType, folder: rootFolder }];
-
-  // Cache DOM elements for dynamic updates.
-  const titleElem = explorerWindow.querySelector('.explorer-title');
-  const breadcrumbElem = explorerWindow.querySelector('.explorer-breadcrumb');
-  const contentElem = explorerWindow.querySelector('.explorer-content');
-  const upButton = explorerWindow.querySelector('.up-button');
+  // Close button functionality.
   const closeButton = explorerWindow.querySelector('.window-close');
-
-  // Close action.
   closeButton.addEventListener('click', () => {
     explorerWindow.remove();
   });
 
-  // "Up" button functionality: navigate to the parent folder if possible.
-  upButton.addEventListener('click', () => {
-    if (currentPath.length > 1) {
-      currentPath.pop();
-      renderCurrentFolder();
-    }
-  });
+  // Initialize current folder and navigation path.
+  let currentFolder = initialFolder;
+  let currentPath = [initialFolder];
+
+  // Recursive function to build a sidebar tree of directories.
+  function buildSidebarTreeWithPath(items, parentPath = []) {
+    const ul = document.createElement('ul');
+    Object.values(items).forEach(item => {
+      if (item.type === 'directory') {
+        const li = document.createElement('li');
+        li.textContent = item.name;
+        const newPath = [...parentPath, item];
+        li.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentFolder = item;
+          currentPath = newPath;
+          renderCurrentFolder();
+        });
+        if (item.contents && Object.keys(item.contents).length > 0) {
+          const nestedTree = buildSidebarTreeWithPath(item.contents, newPath);
+          if (nestedTree.childNodes.length > 0) {
+            li.appendChild(nestedTree);
+          }
+        }
+        ul.appendChild(li);
+      }
+    });
+    return ul;
+  }
+
+  // Inject the sidebar tree using the whole fileSystem.
+  const sidebarElem = explorerWindow.querySelector('.explorer-sidebar');
+  sidebarElem.appendChild(buildSidebarTreeWithPath(fileSystem));
+
+  // References for breadcrumb and main content area.
+  const breadcrumbElem = explorerWindow.querySelector('.explorer-breadcrumb');
+  const contentElem = explorerWindow.querySelector('.explorer-content');
 
   // Render the current folder view.
   function renderCurrentFolder() {
-    const currentFolder = currentPath[currentPath.length - 1].folder;
-    // Update header title.
-    titleElem.textContent = currentFolder.name;
-    // Update breadcrumb navigation.
+    // Build and update breadcrumb navigation.
     breadcrumbElem.innerHTML = '';
-    currentPath.forEach((pathItem, index) => {
-      const span = document.createElement('span');
-      span.textContent = pathItem.folder.name;
-      span.classList.add('breadcrumb-item');
-      span.style.cursor = 'pointer';
-      span.addEventListener('click', () => {
+    currentPath.forEach((folder, index) => {
+      const crumb = document.createElement('span');
+      crumb.textContent = folder.name;
+      crumb.style.cursor = 'pointer';
+      crumb.addEventListener('click', () => {
+        currentFolder = folder;
         currentPath = currentPath.slice(0, index + 1);
         renderCurrentFolder();
       });
-      breadcrumbElem.appendChild(span);
+      breadcrumbElem.appendChild(crumb);
       if (index < currentPath.length - 1) {
         const separator = document.createElement('span');
         separator.textContent = ' > ';
         breadcrumbElem.appendChild(separator);
       }
     });
-    // Render folder contents.
+
+    // Update the content area with folder contents.
     contentElem.innerHTML = '';
     const entries = currentFolder.contents;
     const keys = Object.keys(entries);
@@ -176,24 +197,26 @@ export function openExplorerWindow(appType) {
         itemElem.dataset.type = item.type;
         itemElem.dataset.name = item.name;
         itemElem.innerHTML = getIconSVG(item.type) + `<span class="item-label">${item.name}</span>`;
-        // On double-click: navigate into directories or attempt to "open" files.
-        itemElem.addEventListener('dblclick', () => {
-          if (item.type === 'directory') {
-            currentPath.push({ key: key, folder: item });
+        if (item.type === 'directory') {
+          itemElem.addEventListener('dblclick', () => {
+            currentFolder = item;
+            currentPath.push(item);
             renderCurrentFolder();
-          } else {
+          });
+        } else {
+          itemElem.addEventListener('dblclick', () => {
             alert('Opening file: ' + item.name);
-          }
-        });
+          });
+        }
         contentElem.appendChild(itemElem);
       });
     }
   }
 
-  // Initial rendering of the root folder.
+  // Initial render of the explorer window.
   renderCurrentFolder();
 
-  // Helper function to generate SVG icons based on the item type.
+  // Helper function to generate SVG icons.
   function getIconSVG(type) {
     if (type === 'directory') {
       return `<svg class="explorer-icon" width="32" height="32" viewBox="0 0 64 64">
@@ -209,7 +232,7 @@ export function openExplorerWindow(appType) {
 }
 
 export function initExplorerTriggers() {
-  // Attach double-click events for desktop icons.
+  // Attach double-click events for desktop icons to launch File Explorer.
   const desktopIcons = document.querySelectorAll('.desktop-icon[data-type]');
   desktopIcons.forEach(icon => {
     icon.addEventListener('dblclick', () => {
@@ -218,13 +241,12 @@ export function initExplorerTriggers() {
     });
   });
 
-  // Attach click events for start menu items that launch Explorer windows.
+  // Attach click events for start menu items that open File Explorer windows.
   const startMenuItems = document.querySelectorAll('#start-menu-dropdown li[data-type]');
   startMenuItems.forEach(item => {
     item.addEventListener('click', () => {
       const appType = item.getAttribute('data-type');
       openExplorerWindow(appType);
-      // Close the start menu after launching the Explorer.
       const startMenuDropdown = document.getElementById('start-menu-dropdown');
       startMenuDropdown.classList.remove('open');
     });
