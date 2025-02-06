@@ -15,7 +15,6 @@ export function initContextMenu() {
     items.forEach(item => {
       const liElem = document.createElement('li');
       liElem.textContent = item.label;
-------
       if (item.submenu && Array.isArray(item.submenu)) {
         // Add arrow indicator for submenu
         const arrowSpan = document.createElement('span');
