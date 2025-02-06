@@ -1,0 +1,54 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Template</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/taskbar.css">
+</head>
+<body>
+  <div id="desktop">
+    <!-- Desktop Icons -->
+    <div class="desktop-icon">
+      <div class="icon-svg">
+        <!-- My Computer Icon -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <rect x="8" y="8" width="48" height="48" rx="4" ry="4" fill="#6c7ae0"></rect>
+          <rect x="18" y="18" width="28" height="28" fill="#fff"></rect>
+        </svg>
+      </div>
+      <span class="icon-label">My Computer</span>
+    </div>
+    <div class="desktop-icon">
+      <div class="icon-svg">
+        <!-- Recycle Bin Icon -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <path d="M16 20h32l-2 28H18z" fill="#808080"/>
+          <rect x="24" y="12" width="16" height="8" fill="#a0a0a0"/>
+        </svg>
+      </div>
+      <span class="icon-label">Recycle Bin</span>
+    </div>
+    <!-- Additional icons can be added here -->
+  </div>
+  <div id="taskbar">
+    <div id="start-menu">
+      <div id="start-button">
+        <svg width="24" height="24" viewBox="0 0 24 24">
+          <polygon points="4,4 20,12 4,20" fill="#fff">
+            <animate attributeName="fill" from="#fff" to="#ccc" dur="1s" repeatCount="indefinite" />
+          </polygon>
+        </svg>
+        <span>Start</span>
+      </div>
+    </div>
+    <div id="taskbar-widgets">
+      <div id="clock">12:00</div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
