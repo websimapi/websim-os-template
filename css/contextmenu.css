@@ -7,7 +7,6 @@
   z-index: 200;
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
   display: none;
-  font-size: 0.9rem;
 }
 
 #custom-context-menu ul {
@@ -21,24 +20,22 @@
   cursor: pointer;
   color: #fff;
   position: relative;
-  white-space: nowrap;
 }
 
 #custom-context-menu li:hover {
   background: #555;
 }
 
-/* Styles for submenus */
-#custom-context-menu li ul {
+/* Styles for nested submenu */
+#custom-context-menu li > ul {
+  display: none;
   position: absolute;
   top: 0;
   left: 100%;
-  margin-left: 2px;
-  display: none;
   background: #444;
   border: 1px solid #222;
   border-radius: 4px;
-  width: 150px;
+  min-width: 150px;
   box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
   z-index: 210;
 }

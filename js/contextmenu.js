@@ -8,30 +8,33 @@ export function initContextMenu() {
   function hideContextMenu() {
     contextMenu.style.display = 'none';
   }
-
-  // Recursive function to build menu from items array
+  
+  // Helper function to build menu recursively
   function buildMenu(items) {
-    const ul = document.createElement('ul');
-
+    const ulElem = document.createElement('ul');
     items.forEach(item => {
-      const li = document.createElement('li');
-      li.textContent = item.label;
-
-      // If the item has a subMenu, build it recursively and attach
-      if (item.subMenu) {
-        const subMenu = buildMenu(item.subMenu);
-        li.appendChild(subMenu);
+      const liElem = document.createElement('li');
+      liElem.textContent = item.label;
+------
+      if (item.submenu && Array.isArray(item.submenu)) {
+        // Add arrow indicator for submenu
+        const arrowSpan = document.createElement('span');
+        arrowSpan.textContent = ' ▶';
+        liElem.appendChild(arrowSpan);
+        
+        // Recursively build submenu
+        const submenuElem = buildMenu(item.submenu);
+        liElem.appendChild(submenuElem);
       } else {
-        li.addEventListener('click', (event) => {
+        liElem.addEventListener('click', (event) => {
           event.stopPropagation();
-          item.action();
+          item.action && item.action();
           hideContextMenu();
         });
       }
-      ul.appendChild(li);
+      ulElem.appendChild(liElem);
     });
-
-    return ul;
+    return ulElem;
   }
 
   function showContextMenu(e, type) {
@@ -42,9 +45,10 @@ export function initContextMenu() {
         { label: 'Create URL Link', action: () => alert('Create URL Link clicked') },
         { label: 'Create Folder', action: () => alert('Create Folder clicked') },
         { 
-          label: 'Create Document',
-          subMenu: [
+          label: 'Create Document', 
+          submenu: [
             { label: 'Empty File', action: () => alert('Empty File clicked') }
+            // Additional sub options can be added here
           ]
         },
         { label: 'Desktop Settings', action: () => alert('Desktop Settings clicked') }
@@ -60,7 +64,7 @@ export function initContextMenu() {
       ]
     };
 
-    // Clear any previous content
+    // Clear previous context menu content and build new menu
     contextMenu.innerHTML = '';
     const menu = buildMenu(menuItems[type]);
     contextMenu.appendChild(menu);
@@ -69,8 +73,8 @@ export function initContextMenu() {
     let posX = e.clientX;
     let posY = e.clientY;
     const menuWidth = 150;
-    // Approximating item height as 36px 
-    const menuHeight = menuItems[type].length * 36;
+    const itemCount = menuItems[type].length;
+    const menuHeight = itemCount * 36; // approximate height per item
     if (posX + menuWidth > window.innerWidth) {
       posX = window.innerWidth - menuWidth - 5;
     }
