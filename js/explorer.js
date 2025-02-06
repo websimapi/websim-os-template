@@ -1,7 +1,7 @@
 import { openNotepadWindow } from './notepad.js';
 
-let currentZIndex = 10;
 function getNextZIndex() {
+  let currentZIndex = 10;
   currentZIndex++;
   return currentZIndex;
 }
@@ -41,18 +41,15 @@ export function openExplorerWindow(appType) {
       name: 'All Programs',
       type: 'directory',
       contents: {
-        'Program 1': { name: 'Program 1', type: 'file' },
-        'Program 2': { name: 'Program 2', type: 'file' },
-        'Program 3': { name: 'Program 3', type: 'file' }
+        'File Explorer': { name: 'File Explorer', type: 'app' },
+        'Notepad': { name: 'Notepad', type: 'app' }
       }
     },
     documents: {
       name: 'Documents',
       type: 'directory',
       contents: {
-        'Document1.txt': { name: 'Document1.txt', type: 'file' },
-        'Document2.txt': { name: 'Document2.txt', type: 'file' },
-        'Document3.txt': { name: 'Document3.txt', type: 'file' }
+        // No placeholder documents
       }
     },
     recyclebin: {
@@ -140,7 +137,7 @@ export function openExplorerWindow(appType) {
   Object.values(sidebarMenu).forEach(item => {
     const li = document.createElement('li');
     li.textContent = item.name;
-    li.style.color = '#000'; // explicitly black text for readability
+    li.style.color = '#000'; // black text for easier readability
     li.addEventListener('click', () => {
       currentFolder = item;
       currentPath = [item]; // reset breadcrumb when selecting from sidebar
@@ -191,12 +188,20 @@ export function openExplorerWindow(appType) {
         itemElem.classList.add('explorer-item');
         itemElem.dataset.type = item.type;
         itemElem.dataset.name = item.name;
-        itemElem.innerHTML = getIconSVG(item.type) + `<span class="item-label">${item.name}</span>`;
+        itemElem.innerHTML = getIconSVG(item.type, item.name) + `<span class="item-label">${item.name}</span>`;
         if (item.type === 'directory') {
           itemElem.addEventListener('dblclick', () => {
             currentFolder = item;
             currentPath.push(item);
             renderCurrentFolder();
+          });
+        } else if (item.type === 'app') {
+          itemElem.addEventListener('dblclick', () => {
+            if (item.name === 'Notepad') {
+              openNotepadWindow("Untitled.txt");
+            } else if (item.name === 'File Explorer') {
+              openExplorerWindow('documents');
+            }
           });
         } else {
           itemElem.addEventListener('dblclick', () => {
@@ -216,11 +221,24 @@ export function openExplorerWindow(appType) {
   renderCurrentFolder();
 
   // Helper function to generate SVG icons.
-  function getIconSVG(type) {
+  function getIconSVG(type, name) {
     if (type === 'directory') {
       return `<svg class="explorer-icon" width="32" height="32" viewBox="0 0 64 64">
         <path d="M8 16h20l6 8h22v24H8z" fill="#FDB813"></path>
       </svg>`;
+    } else if (type === 'app') {
+      if (name === 'Notepad') {
+        return `<svg class="explorer-icon" width="32" height="32" viewBox="0 0 64 64">
+          <rect x="12" y="12" width="40" height="40" fill="#fff" stroke="#000"></rect>
+          <line x1="20" y1="20" x2="44" y2="20" stroke="#000" stroke-width="2"></line>
+          <line x1="20" y1="32" x2="44" y2="32" stroke="#000" stroke-width="2"></line>
+        </svg>`;
+      } else if (name === 'File Explorer') {
+        return `<svg class="explorer-icon" width="32" height="32" viewBox="0 0 64 64">
+          <rect x="8" y="16" width="48" height="40" fill="#4CAF50" stroke="#000"></rect>
+          <rect x="8" y="12" width="48" height="6" fill="#388E3C"></rect>
+        </svg>`;
+      }
     } else {
       return `<svg class="explorer-icon" width="32" height="32" viewBox="0 0 64 64">
         <rect x="16" y="12" width="32" height="40" fill="#fff" stroke="#000"></rect>
