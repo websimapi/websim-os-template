@@ -9,12 +9,45 @@ export function initContextMenu() {
     contextMenu.style.display = 'none';
   }
 
+  // Recursive function to build menu from items array
+  function buildMenu(items) {
+    const ul = document.createElement('ul');
+
+    items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = item.label;
+
+      // If the item has a subMenu, build it recursively and attach
+      if (item.subMenu) {
+        const subMenu = buildMenu(item.subMenu);
+        li.appendChild(subMenu);
+      } else {
+        li.addEventListener('click', (event) => {
+          event.stopPropagation();
+          item.action();
+          hideContextMenu();
+        });
+      }
+      ul.appendChild(li);
+    });
+
+    return ul;
+  }
+
   function showContextMenu(e, type) {
     // Define context menu items for different target types
     const menuItems = {
       desktop: [
-        { label: 'Refresh', action: () => alert('Refresh clicked') },
-        { label: 'New Folder', action: () => alert('New Folder clicked') }
+        { label: 'Create Launcher', action: () => alert('Create Launcher clicked') },
+        { label: 'Create URL Link', action: () => alert('Create URL Link clicked') },
+        { label: 'Create Folder', action: () => alert('Create Folder clicked') },
+        { 
+          label: 'Create Document',
+          subMenu: [
+            { label: 'Empty File', action: () => alert('Empty File clicked') }
+          ]
+        },
+        { label: 'Desktop Settings', action: () => alert('Desktop Settings clicked') }
       ],
       icon: [
         { label: 'Open', action: () => alert('Open clicked') },
@@ -29,26 +62,15 @@ export function initContextMenu() {
 
     // Clear any previous content
     contextMenu.innerHTML = '';
-    const ul = document.createElement('ul');
-
-    menuItems[type].forEach(item => {
-      const li = document.createElement('li');
-      li.textContent = item.label;
-      li.addEventListener('click', (event) => {
-        event.stopPropagation();
-        item.action();
-        hideContextMenu();
-      });
-      ul.appendChild(li);
-    });
-
-    contextMenu.appendChild(ul);
+    const menu = buildMenu(menuItems[type]);
+    contextMenu.appendChild(menu);
 
     // Calculate position for the context menu
     let posX = e.clientX;
     let posY = e.clientY;
     const menuWidth = 150;
-    const menuHeight = menuItems[type].length * 36; // approximate height per item
+    // Approximating item height as 36px 
+    const menuHeight = menuItems[type].length * 36;
     if (posX + menuWidth > window.innerWidth) {
       posX = window.innerWidth - menuWidth - 5;
     }
