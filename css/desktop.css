@@ -15,17 +15,18 @@
   text-align: center;
   color: #fff;
   cursor: pointer;
-  transition: transform 0.3s ease;
-}
-
-.desktop-icon:hover {
-  transform: scale(1.1);
 }
 
 .icon-svg {
   width: 64px;
   height: 64px;
   margin: 0 auto;
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+}
+
+.desktop-icon:hover .icon-svg {
+  transform: scale(1.05);
 }
 
 .icon-label {
